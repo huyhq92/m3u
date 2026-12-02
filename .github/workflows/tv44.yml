@@ -31,7 +31,7 @@ jobs:
           sparse-checkout-cone-mode: false
 
       - name: Dung full.m3u ban ro cua dataonly
-        run: cp donor/full.m3u full.m3u
+        run: cp donor/full.m3u full-donor.m3u
 
       - name: Cai dat Python
         uses: actions/setup-python@v5
@@ -49,7 +49,7 @@ jobs:
           # "tv44-mau.m3u"; chi lam moi link nhom VTV Go tu full.m3u moi luot chay
           # (khop theo tvg-id, giu nguyen dong EXTINF cua mau).
           TEMPLATE = "tv44-mau.m3u"
-          FULL = "full.m3u"
+          FULL = "full-donor.m3u"
           OUT = "tv44.m3u"
 
 
@@ -137,5 +137,6 @@ jobs:
           git add tv44.m3u
           git diff --staged --quiet && echo "Khong co thay doi" && exit 0
           git commit -m "Tu dong cap nhat tv44.m3u (theo mau + lam moi VTV Go)"
+          git restore .
           git pull --rebase origin main
           git push
